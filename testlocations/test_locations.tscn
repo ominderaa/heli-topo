@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://15fvlsec462a" path="res://testlocations/test_locations.gd" id="1_uv0ju"]
 [ext_resource type="Texture2D" uid="uid://dchyisvws474q" path="res://assets/media/map-europe-clean.png" id="2_3k6mu"]
 [ext_resource type="Texture2D" uid="uid://kf5q0g0wkhmo" path="res://assets/media/target.svg" id="4_ddvl5"]
-[ext_resource type="Script" uid="uid://bw2ttkic6vavj" path="res://testlocations/target.gd" id="5_3k6mu"]
+[ext_resource type="Script" path="res://testlocations/target.gd" id="5_3k6mu"]
 [ext_resource type="PackedScene" uid="uid://bgqw382xpiqop" path="res://testlocations/test_locations_hud.tscn" id="5_uv0ju"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_eqlse"]
@@ -140,5 +140,6 @@ texture = ExtResource("4_ddvl5")
 [node name="Camera2D" type="Camera2D" parent="Target" unique_id=1225044145]
 scale = Vector2(4.9999995, 4.9999995)
 
+[connection signal="doSave" from="CanvasLayer/Hud" to="." method="_on_hud_do_save"]
 [connection signal="goNext" from="CanvasLayer/Hud" to="." method="_on_hud_go_next"]
 [connection signal="goPrev" from="CanvasLayer/Hud" to="." method="_on_hud_go_prev"]

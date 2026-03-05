@@ -16,7 +16,7 @@ func _unhandled_input(event):
 				print_debug("Moving target to %d, %d" % [last_mouse_pos.x, last_mouse_pos.y])
 				$Target.set_target(last_mouse_pos)
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	$CanvasLayer/Hud.updatePositionHeli($Target.position)
 	
 func setTarget(index):
@@ -34,3 +34,9 @@ func _on_hud_go_prev() -> void:
 	if cityIndex < 0:
 		cityIndex = Capitals.size() - 1
 	setTarget(cityIndex)
+
+
+func _on_hud_do_save() -> void:
+	Capitals.getItem(cityIndex).x = last_mouse_pos.x
+	Capitals.getItem(cityIndex).y = last_mouse_pos.y
+	Capitals.save()

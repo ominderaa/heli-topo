@@ -2,6 +2,7 @@ extends MarginContainer
 
 signal goNext
 signal goPrev
+signal doSave()
 
 const NEAR_DISTANCE = 250
 var lastPosition
@@ -27,9 +28,10 @@ func _on_btn_next_pressed() -> void:
 	emit_signal("goNext")
 
 func _on_btn_copy_pressed() -> void:
-	var cptext = "{ \"name\": \"%s\", \"country\": \"%s\", \"x\": %0.1f, \"y\": %0.1f }," % [$HBoxContainer/TargetContainer/TargetCity.text, $HBoxContainer/TargetContainer/TargetCountry.text, lastPosition.x, lastPosition.y]
+	var args = [$HBoxContainer/TargetContainer/TargetCity.text, $HBoxContainer/TargetContainer/TargetCountry.text, lastPosition.x, lastPosition.y]
+	var cptext = "{ \"name\": \"%s\", \"country\": \"%s\", \"x\": %0.1f, \"y\": %0.1f }," % args
 	DisplayServer.clipboard_set(cptext)
-
+	emit_signal("doSave")
 
 func _on_btn_prev_pressed() -> void:
 	emit_signal("goPrev")

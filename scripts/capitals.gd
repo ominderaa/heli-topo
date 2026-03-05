@@ -1,6 +1,6 @@
 extends Node
 
-const cities = [
+var cities = [
 	{ "name": "Bern", 		"country": "Zwitserland",		"x": -504, 	"y": 1958 },
 	{ "name": "Luxemburg", 	"country": "Luxemburg",			"x": -728, "y": 1354 },
 	{ "name": "Madrid", 	"country": "Spanje",			"x": -2608, "y": 3435 },
@@ -56,6 +56,14 @@ func size():
 
 func shuffle():
 	cities.shuffle()
+
+func save():
+	var file = FileAccess.open("user://capitals.json", FileAccess.WRITE)
+	var json = JSON.new()
+	var json_string = json.stringify(cities)
+	file.store_line(json_string)
+	file.close()
+	pass
 
 func all():
 	return cities
