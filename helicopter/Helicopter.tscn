@@ -1,0 +1,45 @@
+[gd_scene load_steps=10 format=2]
+
+[ext_resource path="res://assets/media/rotor1.png" type="Texture" id=1]
+[ext_resource path="res://assets/media/rotor2.png" type="Texture" id=2]
+[ext_resource path="res://assets/media/rotor4.png" type="Texture" id=3]
+[ext_resource path="res://assets/media/heli.png" type="Texture" id=4]
+[ext_resource path="res://assets/media/rotor3.png" type="Texture" id=5]
+[ext_resource path="res://helicopter/Helicopter.gd" type="Script" id=6]
+[ext_resource path="res://assets/sound/helicopter.ogg" type="AudioStream" id=7]
+
+[sub_resource type="CapsuleShape2D" id=1]
+radius = 47.7008
+height = 65.6099
+
+[sub_resource type="SpriteFrames" id=2]
+animations = [ {
+"frames": [ ExtResource( 1 ), ExtResource( 2 ), ExtResource( 5 ), ExtResource( 3 ) ],
+"loop": true,
+"name": "default",
+"speed": 15.0
+} ]
+
+[node name="Helicopter" type="KinematicBody2D"]
+script = ExtResource( 6 )
+
+[node name="Body" type="Sprite" parent="."]
+rotation = 1.5708
+scale = Vector2( 0.5, 0.5 )
+texture = ExtResource( 4 )
+region_rect = Rect2( 0.408676, 0, 73.4911, 152.52 )
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+rotation = 1.5708
+scale = Vector2( 0.5, 0.5 )
+shape = SubResource( 1 )
+
+[node name="Rotors" type="AnimatedSprite" parent="."]
+frames = SubResource( 2 )
+frame = 1
+playing = true
+
+[node name="LandingTimer" type="Timer" parent="."]
+
+[node name="Audio" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource( 7 )

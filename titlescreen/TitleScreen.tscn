@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://l6un36tvi6yv"]
+
+[ext_resource type="Script" uid="uid://cto7urmsp0sch" path="res://titlescreen/title_screen.gd" id="1_40ldj"]
+[ext_resource type="Texture2D" uid="uid://dla6jdabxxosy" path="res://assets/media/helicopterimages_7626_optimised.jpg" id="1_vingp"]
+[ext_resource type="FontFile" uid="uid://c02clbkvk6wvp" path="res://assets/font/Zebulon-wxRn.ttf" id="2_1pmbr"]
+[ext_resource type="Theme" uid="uid://e1u5be38bawe" path="res://assets/theme/button_theme.tres" id="3_5ydqj"]
+
+[node name="TitleScreen" type="Node2D" unique_id=678614395]
+script = ExtResource("1_40ldj")
+
+[node name="Helicopterimages7626Optimised" type="Sprite2D" parent="." unique_id=1435282944]
+position = Vector2(512.50006, 386.5)
+scale = Vector2(0.7976563, 0.79687494)
+texture = ExtResource("1_vingp")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=934683136]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 600.0
+offset_bottom = 278.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1216059232]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=66772297]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_1pmbr")
+theme_override_font_sizes/font_size = 42
+text = "Topo-Heli Europe"
+horizontal_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=1152605657]
+layout_mode = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_right = 50
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MarginContainer" unique_id=939995767]
+layout_mode = 2
+
+[node name="FindAll" type="Button" parent="MarginContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=173865693]
+layout_mode = 2
+theme = ExtResource("3_5ydqj")
+text = "Find all"
+
+[node name="TimeTrial" type="Button" parent="MarginContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=1935173780]
+layout_mode = 2
+theme = ExtResource("3_5ydqj")
+text = "Time Trial"
+
+[node name="Settings" type="Button" parent="MarginContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=491886201]
+layout_mode = 2
+theme = ExtResource("3_5ydqj")
+text = "Settings"
+
+[node name="TestCapitals" type="Button" parent="MarginContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=1749559120]
+layout_mode = 2
+theme = ExtResource("3_5ydqj")
+text = "Test Capital Locations
+"
+
+[node name="Exit" type="Button" parent="MarginContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=48665681]
+layout_mode = 2
+theme = ExtResource("3_5ydqj")
+text = "Exit
+"
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/FindAll" to="." method="_on_find_all_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/TimeTrial" to="." method="_on_time_trial_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/Settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/TestCapitals" to="." method="_on_test_capitals_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/Exit" to="." method="_on_exit_pressed"]

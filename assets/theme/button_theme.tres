@@ -1,0 +1,7 @@
+[gd_resource type="Theme" format=3 uid="uid://e1u5be38bawe"]
+
+[ext_resource type="FontFile" uid="uid://c02clbkvk6wvp" path="res://assets/font/Zebulon-wxRn.ttf" id="1_x5drp"]
+
+[resource]
+default_font = ExtResource("1_x5drp")
+default_font_size = 24

@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://byqxdaudfwbx6"]
+
+[ext_resource type="Script" uid="uid://whkdyr6dvhma" path="res://scenes/target_city.gd" id="1_aa20c"]
+[ext_resource type="Texture2D" uid="uid://bnlkgr07y84b8" path="res://assets/media/target_city.svg" id="2_0ke4e"]
+
+[node name="TargetCity" type="Node2D" unique_id=2017609062]
+script = ExtResource("1_aa20c")
+
+[node name="City" type="Sprite2D" parent="." unique_id=1477059072]
+texture = ExtResource("2_0ke4e")

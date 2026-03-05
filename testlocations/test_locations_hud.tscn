@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://bgqw382xpiqop"]
+
+[ext_resource type="Script" uid="uid://wpc2wvao3kb6" path="res://testlocations/test_locations_hud.gd" id="1_xkfw8"]
+
+[node name="TLHud" type="MarginContainer" unique_id=982865795]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 50.0
+grow_horizontal = 2
+script = ExtResource("1_xkfw8")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1897421387]
+layout_mode = 2
+color = Color(0.06707884, 0.35610357, 0.3949286, 1)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1853618939]
+layout_mode = 2
+alignment = 1
+
+[node name="TargetContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=189937400]
+layout_mode = 2
+size_flags_horizontal = 2
+
+[node name="TargetCity" type="Label" parent="HBoxContainer/TargetContainer" unique_id=2076106691]
+layout_mode = 2
+text = "target-city"
+
+[node name="TargetCountry" type="Label" parent="HBoxContainer/TargetContainer" unique_id=1176813814]
+layout_mode = 2
+text = "target-country"
+
+[node name="PositionContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=355376045]
+layout_mode = 2
+size_flags_horizontal = 10
+alignment = 2
+
+[node name="HeliX" type="Label" parent="HBoxContainer/PositionContainer" unique_id=393109419]
+layout_mode = 2
+text = "Heli.X:"
+
+[node name="HeliY" type="Label" parent="HBoxContainer/PositionContainer" unique_id=1915397845]
+layout_mode = 2
+text = "Heli.Y:"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer" unique_id=991704352]
+layout_mode = 2
+
+[node name="BtnPrev" type="Button" parent="HBoxContainer/HBoxContainer" unique_id=346515795]
+layout_mode = 2
+text = "Prev"
+
+[node name="BtnNext" type="Button" parent="HBoxContainer/HBoxContainer" unique_id=440773872]
+layout_mode = 2
+text = "Next"
+
+[node name="BtnCopy" type="Button" parent="HBoxContainer/HBoxContainer" unique_id=1463674284]
+layout_mode = 2
+text = "Copy"
+
+[connection signal="pressed" from="HBoxContainer/HBoxContainer/BtnPrev" to="." method="_on_btn_prev_pressed"]
+[connection signal="pressed" from="HBoxContainer/HBoxContainer/BtnNext" to="." method="_on_btn_next_pressed"]
+[connection signal="pressed" from="HBoxContainer/HBoxContainer/BtnCopy" to="." method="_on_btn_copy_pressed"]

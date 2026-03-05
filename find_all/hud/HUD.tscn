@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://c60sx033gdj1a"]
+
+[ext_resource type="Script" uid="uid://cxqh3cu1klivs" path="res://find_all/hud/hud.gd" id="1_7v2ah"]
+
+[node name="FLHud" type="MarginContainer" unique_id=982865795]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 50.0
+grow_horizontal = 2
+script = ExtResource("1_7v2ah")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1897421387]
+layout_mode = 2
+color = Color(0.06707884, 0.35610357, 0.3949286, 1)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1853618939]
+layout_mode = 2
+alignment = 1
+
+[node name="TargetContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=189937400]
+layout_mode = 2
+size_flags_horizontal = 2
+
+[node name="TargetCity" type="Label" parent="HBoxContainer/TargetContainer" unique_id=2076106691]
+layout_mode = 2
+text = "target-city"
+
+[node name="TargetCountry" type="Label" parent="HBoxContainer/TargetContainer" unique_id=1176813814]
+layout_mode = 2
+text = "target-country"
+
+[node name="TimerContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=355376045]
+layout_mode = 2
+size_flags_horizontal = 10
+alignment = 2
+
+[node name="TimePassed" type="Label" parent="HBoxContainer/TimerContainer" unique_id=393109419]
+layout_mode = 2
+text = "Tijd: 00:00.000"
+
+[node name="CitiesFound" type="Label" parent="HBoxContainer/TimerContainer" unique_id=1915397845]
+layout_mode = 2
+text = "Gevonden: 0"
